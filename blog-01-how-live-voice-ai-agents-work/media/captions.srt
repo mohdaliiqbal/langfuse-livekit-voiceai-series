@@ -1,0 +1,68 @@
+1
+00:00:00,360 --> 00:00:02,250
+Agent: Hello, thanks for calling Laneway Kitchen.
+
+2
+00:00:02,900 --> 00:00:04,100
+Agent: How can I help with a booking?
+
+3
+00:00:04,390 --> 00:00:06,400
+Sam: Hi, Sam here.
+
+4
+00:00:06,450 --> 00:00:08,200
+Sam: I'd like to book a table for four
+
+5
+00:00:08,200 --> 00:00:10,500
+Sam: on Friday the 8th of January at 7 pm, please.
+
+6
+00:00:10,760 --> 00:00:12,500
+Agent: Just to confirm, Sam, that's a table for four
+
+7
+00:00:12,500 --> 00:00:13,900
+Agent: on Friday, the eighth of—
+
+8
+00:00:12,570 --> 00:00:14,400
+Sam: Oh, wait. Sorry!
+
+9
+00:00:14,570 --> 00:00:16,050
+Sam: Can we make that 7:30 instead?
+
+10
+00:00:16,320 --> 00:00:18,000
+Agent: Of course. Just to confirm, Sam:
+
+11
+00:00:18,000 --> 00:00:20,100
+Agent: a table for four on Friday,
+
+12
+00:00:20,100 --> 00:00:22,750
+Agent: the 8th of January at 7:30 in the evening. Is that right?
+
+13
+00:00:23,080 --> 00:00:24,450
+Sam: Yes, that's right.
+
+14
+00:00:24,830 --> 00:00:26,450
+Sam: A table for four at 7:30.
+
+15
+00:00:26,760 --> 00:00:28,150
+Agent: You're booked, Sam!
+
+16
+00:00:28,240 --> 00:00:30,100
+Agent: That's a table for four on Friday,
+
+17
+00:00:30,130 --> 00:00:32,500
+Agent: the 8th of January at 7:30 in the evening.
+

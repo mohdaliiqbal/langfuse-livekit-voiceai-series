@@ -1,0 +1,3 @@
+# The sample keeps the import order from the blog post's snippets.
+[lint]
+ignore = ["I001"]

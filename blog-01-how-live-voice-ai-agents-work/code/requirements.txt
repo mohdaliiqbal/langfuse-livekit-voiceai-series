@@ -1,0 +1,9 @@
+# Checked against LiveKit Agents 1.9.7 (December 2026).
+# STT, TTS, and turn detection use LiveKit Inference, which ships in livekit-agents.
+# The LLM uses the OpenAI plugin's Responses API.
+livekit-agents==1.9.7
+livekit-plugins-openai==1.9.7
+livekit-plugins-silero==1.9.7
+opentelemetry-sdk==1.45.3
+opentelemetry-exporter-otlp-proto-http==1.45.3
+python-dotenv==1.2.5
