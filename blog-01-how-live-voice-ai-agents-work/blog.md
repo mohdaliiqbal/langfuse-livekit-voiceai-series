@@ -18,7 +18,7 @@ I see the same shift with engineering teams at Langfuse. Voice agents are active
 
 Why now? Beyond better speech models, the rest of the stack caught up. Faster LLMs made real-time tool calling practical. Open-source orchestration frameworks like [LiveKit](https://docs.livekit.io/agents/) and [Pipecat](https://www.pipecat.ai/) took the pain out of live audio transport and turn-taking. And per-minute inference costs fell enough to make high-volume phone lines economical.
 
-Even so, a good demo is only half the job. In [AssemblyAI's 2026 Voice Agent Report](https://www.assemblyai.com/voice-agent-report) of 455 builders, 75% hit technical reliability barriers like accuracy failures and integration issues, and 55% named callers repeating themselves as the top frustration. Gartner also warns that by 2028, voice agents that cannot recover from mistakes could face abandonment near 70%.
+Getting a voice agent to work reliably on real calls is still hard. In [AssemblyAI's 2026 Voice Agent Report](https://www.assemblyai.com/voice-agent-report) of 455 builders, 75% hit technical reliability barriers like accuracy failures and integration issues, and 55% named callers repeating themselves as the top frustration. Gartner also warns that by 2028, voice agents that cannot recover from mistakes could face abandonment near 70%.
 
 ### What We're Seeing in the Field at Langfuse
 
@@ -297,9 +297,7 @@ Place a test call and open your Langfuse project. You will see a single voice-ca
 
 Ready to try this on your own machine and explore a live trace in Langfuse? The companion repository below includes the runnable LiveKit voice agent, environment setup, and the full Langfuse v4 tracing setup from this walkthrough.
 
-> **Placeholder:** [Link: Companion GitHub repo — blog post, runnable LiveKit voice agent sample, and Langfuse instrumentation]
-
-The runnable sample for this post is in [`code/`](code/).
+**Companion repo:** [langfuse-livekit-voiceai-series on GitHub](https://github.com/mohdaliiqbal/langfuse-livekit-voiceai-series/tree/main/blog-01-how-live-voice-ai-agents-work)
 
 With full visibility into every turn of a voice call, the next posts in this series will walk through:
 
