@@ -18,7 +18,7 @@ I see the same shift with engineering teams at Langfuse. Voice agents are active
 
 Why now? Beyond better speech models, the rest of the stack caught up. Faster LLMs made real-time tool calling practical. Open-source orchestration frameworks like [LiveKit](https://docs.livekit.io/agents/) and [Pipecat](https://www.pipecat.ai/) took the pain out of live audio transport and turn-taking. And per-minute inference costs fell enough to make high-volume phone lines economical.
 
-Even so, a good demo is only half the job. In [AssemblyAI's 2026 Voice Agent Report](https://www.assemblyai.com/voice-agent-report) of 455 builders, 75% hit technical reliability barriers like accuracy failures and integration issues, and 55% named callers repeating themselves as the top frustration. Gartner also warns that by 2028, voice agents that cannot recover from mistakes could face abandonment near 70%.
+Getting a voice agent to work reliably on real calls is still hard. In [AssemblyAI's 2026 Voice Agent Report](https://www.assemblyai.com/voice-agent-report) of 455 builders, 75% hit technical reliability barriers like accuracy failures and integration issues, and 55% named callers repeating themselves as the top frustration. Gartner also warns that by 2028, voice agents that cannot recover from mistakes could face abandonment near 70%.
 
 ### What We're Seeing in the Field at Langfuse
 
