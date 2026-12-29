@@ -2,7 +2,7 @@
 
 *Voice AI Engineering Series · Part 1 · By Muhammad Ali*
 
-*Want to build this live? Join the virtual workshop on January 28: ****[Building and Improving Voice AI Agents with Langfuse](https://clickhouse.com/company/events/20270119-APJ-WBN-Voice-AI-Agents-Langfuse).*
+*Want to build this live? Join the virtual workshop on January 28: **[Building and Improving Voice AI Agents with Langfuse](https://clickhouse.com/company/events/20270119-APJ-WBN-Voice-AI-Agents-Langfuse)**.*
 
 ---
 
@@ -56,6 +56,7 @@ The recording for that placeholder is in this folder (a YouTube embed will repla
 None of that feels unusual to a caller. Behind the scenes, your agent has to stream audio, judge when the caller is done, transcribe partial speech, run an LLM and tool calls, synthesize speech, and cut off playback the instant the caller speaks again. Lose a second anywhere, and the call feels stiff.
 
 This post kicks off a hands-on series on building and running production voice AI agents. By the end, you will know:
+
 - The anatomy of a live voice call.
 - How a live STT, LLM, and TTS pipeline works end to end.
 - Which failure modes hit production first, and why standard logs leave you guessing.
@@ -76,6 +77,7 @@ To keep up with human conversation, most production voice agents use a cascaded 
 *Figure 1: Anatomy of a live voice call — audio streams from the caller through transport, turn detection, STT, LLM (with optional tool or MCP calls), and TTS before returning to the caller.*
 
 ### The Five Core Stages
+
 - **Real-time transport (WebRTC / LiveKit):** Voice calls travel over WebRTC—the low-latency protocol built for real-time audio and video—rather than request/response HTTP. LiveKit handles the audio rooms, media tracks, and network jitter, while its AgentSession coordinates the turn-taking loop between the caller and your AI models.
 - **VAD and semantic turn detection (endpointing):** Voice Activity Detection (VAD) listens to the incoming audio and tells speech apart from silence. But silence alone is a weak signal: a caller who pauses mid-sentence ("I'd like a table for…") sounds the same as one who has finished. Semantic turn detection fills that gap. It looks at what the caller has said so far and predicts whether they are done, so the agent can reply promptly without cutting anyone off. LiveKit, for example, offers a multimodal turn detector for exactly this.
 - **Streaming STT (Speech-to-Text):** Services like Deepgram or AssemblyAI offer streaming transcription, turning speech into text while the caller is still talking. That means when the caller finishes their turn, most of the transcript is already ready to hand over to the LLM.
@@ -107,6 +109,7 @@ Set the maximum wait too high, and a crisp one-word reply like "Yes" or "Friday"
 ### Latency Spikes
 
 Callers rarely notice a good median latency; they remember the one turn that froze for three seconds. Those P95 spikes usually come from three places:
+
 - **Reasoning stalls before first audio:** Models configured with high reasoning effort can spend hundreds of hidden thinking tokens before emitting a single spoken word.
 - **Tool-call dead air:** When the LLM calls a backend API mid-turn, the caller hears complete silence for the entire round trip unless the agent acknowledges the lookup first.
 - **Slow starts:** If the agent only loads its models, fetches prompts, or connects to databases after the call comes in, the caller sits in silence before the greeting even starts.
@@ -132,6 +135,7 @@ In LiveKit, each call happens inside a Room where the caller and the agent excha
 ### Native Mapping
 
 As long as you send LiveKit's tracing data through unchanged, Langfuse turns each call into a readable timeline:
+
 - **Turns, tools, and model calls:** Each agent turn, tool call, and LLM call shows up as its own clearly labelled step.
 - **Inputs and outputs:** What the caller said and how the agent replied appear as readable text on each step.
 - **Token usage:** LLM token counts, including reasoning tokens, are captured automatically.
@@ -298,8 +302,9 @@ Ready to try this on your own machine and explore a live trace in Langfuse? The 
 The runnable sample for this post is in [`code/`](code/).
 
 With full visibility into every turn of a voice call, the next posts in this series will walk through:
+
 - **Tuning latency, prompting, and tool calls** so your agent stays responsive without sounding clipped or robotic.
 - **Voice evaluations**—systematically scoring spoken replies, transcription accuracy, and turn-taking quality.
 - **Automated call simulation**—running synthetic callers against your agent to catch regressions before real callers hit them.
 
-If you want to build this hands-on and see it running live, join the virtual workshop on January 28: ****[Building and Improving Voice AI Agents with Langfuse](https://clickhouse.com/company/events/20270119-APJ-WBN-Voice-AI-Agents-Langfuse).
+If you want to build this hands-on and see it running live, join the virtual workshop on January 28: **[Building and Improving Voice AI Agents with Langfuse](https://clickhouse.com/company/events/20270119-APJ-WBN-Voice-AI-Agents-Langfuse)**.
