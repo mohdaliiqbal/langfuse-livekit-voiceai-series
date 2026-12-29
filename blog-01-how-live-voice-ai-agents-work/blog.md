@@ -297,9 +297,7 @@ Place a test call and open your Langfuse project. You will see a single voice-ca
 
 Ready to try this on your own machine and explore a live trace in Langfuse? The companion repository below includes the runnable LiveKit voice agent, environment setup, and the full Langfuse v4 tracing setup from this walkthrough.
 
-> **Placeholder:** [Link: Companion GitHub repo — blog post, runnable LiveKit voice agent sample, and Langfuse instrumentation]
-
-The runnable sample for this post is in [`code/`](code/).
+**Companion repo:** [langfuse-livekit-voiceai-series on GitHub](https://github.com/mohdaliiqbal/langfuse-livekit-voiceai-series/tree/main/blog-01-how-live-voice-ai-agents-work)
 
 With full visibility into every turn of a voice call, the next posts in this series will walk through:
 

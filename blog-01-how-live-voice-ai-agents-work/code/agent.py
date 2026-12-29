@@ -2,9 +2,11 @@
 
 Section 5 of the post ("Minimal Setup") is the source of this file:
 an OTLP HTTP exporter to Langfuse, and an AgentSession started under
-a Langfuse root span. Run it from this directory. See the folder README.
+a Langfuse root span. A few lines differ from the post so a real call
+shuts down cleanly and greets the caller. See the folder README.
 """
 
+import asyncio
 import os
 
 from dotenv import load_dotenv
@@ -79,7 +81,9 @@ class Assistant(Agent):
         )
 
 
-@server.rtc_session(agent_name="my-voice-agent")
+@server.rtc_session(
+    agent_name=os.environ.get("LIVEKIT_AGENT_NAME", "my-voice-agent")
+)
 async def entrypoint(ctx: JobContext) -> None:
     # ctx (JobContext) gives you this call's room, shared resources,
     # and a hook for cleanup when the call ends.
@@ -88,7 +92,9 @@ async def entrypoint(ctx: JobContext) -> None:
     tracer = provider.get_tracer("voice-agent")
 
     # Start a clean root span for the entire call.
-    blank_token = otel_context.attach(otel_context.Context())
+    # The tokens from attach() are intentionally not detached. Shutdown runs
+    # in another context, and detach() there logs "Failed to detach context".
+    otel_context.attach(otel_context.Context())
     root_span = tracer.start_span(
         "voice-call",
         attributes={
@@ -97,13 +103,13 @@ async def entrypoint(ctx: JobContext) -> None:
             "langfuse.session.id": ctx.room.name,
         },
     )
-    span_token = otel_context.attach(trace.set_span_in_context(root_span))
+    otel_context.attach(trace.set_span_in_context(root_span))
 
     async def shutdown() -> None:
         root_span.end()
-        otel_context.detach(span_token)
-        otel_context.detach(blank_token)
-        provider.force_flush()
+        # force_flush is synchronous and blocks the event loop for a few
+        # hundred milliseconds. Run it on a worker thread.
+        await asyncio.to_thread(provider.force_flush)
 
     ctx.add_shutdown_callback(shutdown)
 
@@ -118,6 +124,9 @@ async def entrypoint(ctx: JobContext) -> None:
     )
 
     await session.start(agent=Assistant(), room=ctx.room)
+    await session.generate_reply(
+        instructions="Greet the caller briefly and ask how you can help."
+    )
 
 
 if __name__ == "__main__":
